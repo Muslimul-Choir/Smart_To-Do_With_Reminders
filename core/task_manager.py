@@ -74,23 +74,10 @@ class TaskManager:
         self._notify()  # Simpan perubahan dan perbarui GUI
         return task
 
-    # ---------- urutkan, cari, dan filter ----------
+    # ---------- urutkan berdasarkan urgensi ----------
     def sorted_by_deadline(self, tasks=None):
         items = self._tasks if tasks is None else tasks  # Pakai semua tugas jika parameter tasks tidak diisi
         return sorted(items, key=lambda t: (t.deadline, PRIORITY_RANK[t.priority]))  # Urutkan: tenggat terdekat dulu, lalu prioritas tertinggi
-
-    def search(self, keyword="", status="All", priority="All"):
-        kw = (keyword or "").strip().lower()  # Bersihkan spasi dan ubah kata kunci ke huruf kecil
-        result = []  # Siapkan list kosong untuk menampung hasil pencarian
-        for t in self._tasks:  # Periksa setiap tugas satu per satu
-            if status != "All" and t.status != status:  # Lewati jika filter status tidak cocok
-                continue
-            if priority != "All" and t.priority != priority:  # Lewati jika filter prioritas tidak cocok
-                continue
-            if kw and kw not in t.title.lower() and kw not in t.subject.lower() and kw not in t.description.lower():
-                continue  # Lewati jika kata kunci tidak ada di judul, kategori, maupun deskripsi
-            result.append(t)  # Jika lolos semua filter, tambahkan ke hasil
-        return self.sorted_by_deadline(result)  # Kembalikan hasil yang sudah diurutkan
 
     # ---------- deteksi deadline ----------
     def overdue_tasks(self, now=None):
