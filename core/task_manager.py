@@ -37,10 +37,6 @@ class TaskManager:
         return self._binary_search(self._tasks, task_id, 0, len(self._tasks) - 1)  # Mulai binary search dari indeks 0 sampai akhir
 
     # ---------- CRUD ----------
-    @property
-    def tasks(self):
-        return list(self._tasks)  # Kembalikan salinan list agar list asli _tasks tidak diubah sembarangan dari luar
-
     def add_task(self, title, description, subject, deadline, priority):
         task = Task(self._next_id, title, description, subject, deadline, priority)  # Buat objek Task baru dengan ID saat ini
         self._next_id += 1  # Naikkan ID berikutnya untuk tugas selanjutnya
